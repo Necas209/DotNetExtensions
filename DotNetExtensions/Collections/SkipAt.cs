@@ -22,6 +22,8 @@ public static partial class EnumerableExtensions
     {
         ArgumentNullException.ThrowIfNull(source);
         ArgumentOutOfRangeException.ThrowIfNegative(index);
+        if (source.TryGetNonEnumeratedCount(out var count))
+            ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(index, count);
 
         return SkipAtInternal(source, index);
     }
@@ -63,7 +65,10 @@ public static partial class EnumerableExtensions
     public static IEnumerable<T> SkipAtOrDefault<T>(this IEnumerable<T> source, int index)
     {
         ArgumentNullException.ThrowIfNull(source);
-        return index < 0 ? source : SkipAtOrDefaultInternal(source, index);
+        if (index < 0 || (source.TryGetNonEnumeratedCount(out var count) && index >= count))
+            return source;
+
+        return SkipAtOrDefaultInternal(source, index);
     }
 
     private static IEnumerable<T> SkipAtOrDefaultInternal<T>(IEnumerable<T> source, int index)
