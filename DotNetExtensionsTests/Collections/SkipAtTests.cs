@@ -4,66 +4,58 @@ namespace DotNetExtensionsTests.Collections;
 
 public partial class EnumerableExtensionsTests
 {
-    [TestMethod]
-    public void SkipAt_ValidIndex_RemovesElementAtIndex()
+    [Test]
+    public async Task SkipAt_ValidIndex_RemovesElementAtIndex()
     {
-        var result = _defaultSource.SkipAt(4).ToList();
-
-        Assert.HasCount(4, result);
-        CollectionAssert.AreEqual(_defaultSource[..4], result);
+        var result = _defaultSource.SkipAt(4);
+        await Assert.That(result).IsEquivalentTo([1, 2, 3, 4]);
     }
 
-    [TestMethod]
+    [Test]
     public void SkipAt_IndexOutOfRange_ThrowsArgumentOutOfRangeException()
     {
-        int[] source = [1, 2, 3, 4, 5];
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => source.SkipAt(5).ToList());
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => _ = _defaultSource.SkipAt(5).ToList());
     }
 
-    [TestMethod]
+    [Test]
     public void SkipAt_NegativeIndex_ThrowsArgumentOutOfRangeException()
     {
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => _defaultSource.SkipAt(-1));
     }
 
-    [TestMethod]
+    [Test]
     public void SkipAt_EmptySource_ThrowsArgumentOutOfRangeException()
     {
         int[] source = [];
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => source.SkipAt(0).ToList());
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => _ = source.SkipAt(0).ToList());
     }
 
-    [TestMethod]
-    public void SkipAtOrDefault_ValidIndex_RemovesElementAtIndex()
+    [Test]
+    public async Task SkipAtOrDefault_ValidIndex_RemovesElementAtIndex()
     {
-        var result = _defaultSource.SkipAtOrDefault(2).ToList();
-        int[] expected = [1, 2, 4, 5];
-
-        CollectionAssert.AreEqual(expected, result);
+        var result = _defaultSource.SkipAtOrDefault(2);
+        await Assert.That(result).IsEquivalentTo([1, 2, 4, 5]);
     }
 
-    [TestMethod]
-    public void SkipAtOrDefault_NegativeIndex_ReturnsOriginalSequence()
+    [Test]
+    public async Task SkipAtOrDefault_NegativeIndex_ReturnsOriginalSequence()
     {
-        var result = _defaultSource.SkipAtOrDefault(-1).ToList();
-
-        CollectionAssert.AreEqual(_defaultSource, result);
+        var result = _defaultSource.SkipAtOrDefault(-1);
+        await Assert.That(result).IsSameReferenceAs(_defaultSource);
     }
 
-    [TestMethod]
-    public void SkipAtOrDefault_IndexOutOfRange_ReturnsOriginalSequence()
+    [Test]
+    public async Task SkipAtOrDefault_IndexOutOfRange_ReturnsOriginalSequence()
     {
-        var result = _defaultSource.SkipAtOrDefault(5).ToList();
-
-        CollectionAssert.AreEqual(_defaultSource, result);
+        var result = _defaultSource.SkipAtOrDefault(5);
+        await Assert.That(result).IsSameReferenceAs(_defaultSource);
     }
 
-    [TestMethod]
-    public void SkipAtOrDefault_EmptySource_ReturnsEmpty()
+    [Test]
+    public async Task SkipAtOrDefault_EmptySource_ReturnsEmpty()
     {
         int[] source = [];
-        var result = source.SkipAtOrDefault(0).ToList();
-
-        Assert.IsEmpty(result);
+        var result = source.SkipAtOrDefault(0);
+        await Assert.That(result).IsEmpty();
     }
 }

@@ -2,14 +2,13 @@ using DotNetExtensions.Collections;
 
 namespace DotNetExtensionsTests.Collections;
 
-[TestClass]
 public class DictionaryExtensionsTests
 {
-    [TestMethod]
-    public void GetOrAdd_NewKey_AddsAndReturnsValue()
+    [Test]
+    public async Task GetOrAdd_NewKey_AddsAndReturnsValue()
     {
         // Arrange
-        var dictionary = new Dictionary<string, int>();
+        Dictionary<string, int> dictionary = [];
         const string key = "newKey";
         const int valueToAdd = 42;
 
@@ -17,45 +16,47 @@ public class DictionaryExtensionsTests
         var result = dictionary.GetOrAdd(key, valueToAdd);
 
         // Assert
-        Assert.IsTrue(dictionary.ContainsKey(key), "The key should be added to the dictionary.");
-        Assert.AreEqual(valueToAdd, dictionary[key], "The value associated with the key should be the value provided.");
-        Assert.AreEqual(valueToAdd, result, "The returned value should match the value added to the dictionary.");
+        using var _ = Assert.Multiple();
+        await Assert.That(dictionary).ContainsKeyWithValue(key, valueToAdd);
+        await Assert.That(result).IsEqualTo(valueToAdd);
     }
 
-    [TestMethod]
-    public void GetOrAdd_ExistingKey_ReturnsExistingValue()
+    [Test]
+    public async Task GetOrAdd_ExistingKey_ReturnsExistingValue()
     {
         // Arrange
-        var dictionary = new Dictionary<string, int> { { "existingKey", 100 } };
         const string key = "existingKey";
-        const int valueToAdd = 42; // Should not be used.
+        const int value = 100;
+        var dictionary = new Dictionary<string, int> { { key, value } };
 
         // Act
-        var result = dictionary.GetOrAdd(key, valueToAdd);
+        var result = dictionary.GetOrAdd(key, 42);
 
         // Assert
-        Assert.AreEqual(100, dictionary[key], "The value in the dictionary should remain unchanged.");
-        Assert.AreEqual(100, result, "The returned value should be the value already in the dictionary.");
+        using var _ = Assert.Multiple();
+        await Assert.That(dictionary).ContainsKeyWithValue(key, value);
+        await Assert.That(result).IsEqualTo(value);
     }
 
-    [TestMethod]
-    public void TryUpdate_ExistingKey_UpdatesValueAndReturnsTrue()
+    [Test]
+    public async Task TryUpdate_ExistingKey_UpdatesValueAndReturnsTrue()
     {
         // Arrange
-        var dictionary = new Dictionary<string, int> { { "existingKey", 100 } };
         const string key = "existingKey";
         const int newValue = 200;
+        var dictionary = new Dictionary<string, int> { { key, 100 } };
 
         // Act
         var result = dictionary.TryUpdate(key, newValue);
 
         // Assert
-        Assert.IsTrue(result, "The method should return true for an existing key.");
-        Assert.AreEqual(newValue, dictionary[key], "The value in the dictionary should be updated to the new value.");
+        using var _ = Assert.Multiple();
+        await Assert.That(dictionary).ContainsKeyWithValue(key, newValue);
+        await Assert.That(result).IsTrue();
     }
 
-    [TestMethod]
-    public void TryUpdate_NonExistingKey_ReturnsFalseAndDoesNotAdd()
+    [Test]
+    public async Task TryUpdate_NonExistingKey_ReturnsFalseAndDoesNotAdd()
     {
         // Arrange
         var dictionary = new Dictionary<string, int>();
@@ -66,7 +67,7 @@ public class DictionaryExtensionsTests
         var result = dictionary.TryUpdate(key, value);
 
         // Assert
-        Assert.IsFalse(result, "The method should return false for a non-existing key.");
-        Assert.IsFalse(dictionary.ContainsKey(key), "The dictionary should remain unchanged for a non-existing key.");
+        await Assert.That(dictionary).DoesNotContainKey(key);
+        await Assert.That(result).IsFalse();
     }
 }

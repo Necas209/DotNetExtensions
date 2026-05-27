@@ -4,33 +4,32 @@ namespace DotNetExtensionsTests.Collections;
 
 public partial class EnumerableExtensionsTests
 {
-    [TestMethod]
-    public void Pairwise_SourceHasMultipleElements_ReturnsExpectedPairs()
+    [Test]
+    public async Task Pairwise_SourceHasMultipleElements_ReturnsExpectedPairs()
     {
         var result = _defaultSource.Pairwise().ToList();
 
-        Assert.HasCount(4, result);
-        Assert.AreEqual((1, 2), result[0]);
-        Assert.AreEqual((2, 3), result[1]);
-        Assert.AreEqual((3, 4), result[2]);
-        Assert.AreEqual((4, 5), result[3]);
+        using var _ = Assert.Multiple();
+        await Assert.That(result).Count().IsEqualTo(4);
+        await Assert.That(result[0]).IsEqualTo((1, 2));
+        await Assert.That(result[1]).IsEqualTo((2, 3));
+        await Assert.That(result[2]).IsEqualTo((3, 4));
+        await Assert.That(result[3]).IsEqualTo((4, 5));
     }
 
-    [TestMethod]
-    public void Pairwise_SourceHasOneElement_ReturnsEmpty()
+    [Test]
+    public async Task Pairwise_SourceHasOneElement_ReturnsEmpty()
     {
         int[] source = [1];
-        var result = source.Pairwise().ToList();
-
-        Assert.IsEmpty(result);
+        var result = source.Pairwise();
+        await Assert.That(result).IsEmpty();
     }
 
-    [TestMethod]
-    public void Pairwise_SourceIsEmpty_ReturnsEmpty()
+    [Test]
+    public async Task Pairwise_SourceIsEmpty_ReturnsEmpty()
     {
         int[] source = [];
-        var result = source.Pairwise().ToList();
-
-        Assert.IsEmpty(result);
+        var result = source.Pairwise();
+        await Assert.That(result).IsEmpty();
     }
 }

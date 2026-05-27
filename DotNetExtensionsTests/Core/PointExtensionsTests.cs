@@ -3,57 +3,55 @@ using DotNetExtensions.Core;
 
 namespace DotNetExtensionsTests.Core;
 
-[TestClass]
 public class PointExtensionsTests
 {
-    [TestMethod]
-    public void GetNeighbors_WithOrigin_ReturnsExpectedNeighbors()
+    [Test]
+    public async Task GetNeighbors_WithOrigin_ReturnsExpectedNeighbors()
     {
         var point = new Point(0, 0);
         var (left, right, top, bottom) = point.GetNeighbors();
 
-        Assert.AreEqual(new Point(-1, 0), left);
-        Assert.AreEqual(new Point(1, 0), right);
-        Assert.AreEqual(new Point(0, -1), top);
-        Assert.AreEqual(new Point(0, 1), bottom);
+        using var _ = Assert.Multiple();
+        await Assert.That(left).IsEqualTo(new Point(-1, 0));
+        await Assert.That(right).IsEqualTo(new Point(1, 0));
+        await Assert.That(top).IsEqualTo(new Point(0, -1));
+        await Assert.That(bottom).IsEqualTo(new Point(0, 1));
     }
 
-    [TestMethod]
-    public void GetCorners_WithOrigin_ReturnsExpectedCorners()
+    [Test]
+    public async Task GetCorners_WithOrigin_ReturnsExpectedCorners()
     {
         var point = new Point(0, 0);
         var (topLeft, topRight, bottomLeft, bottomRight) = point.GetCorners();
 
-        Assert.AreEqual(new Point(-1, -1), topLeft);
-        Assert.AreEqual(new Point(1, -1), topRight);
-        Assert.AreEqual(new Point(-1, 1), bottomLeft);
-        Assert.AreEqual(new Point(1, 1), bottomRight);
+        using var _ = Assert.Multiple();
+        await Assert.That(topLeft).IsEqualTo(new Point(-1, -1));
+        await Assert.That(topRight).IsEqualTo(new Point(1, -1));
+        await Assert.That(bottomLeft).IsEqualTo(new Point(-1, 1));
+        await Assert.That(bottomRight).IsEqualTo(new Point(1, 1));
     }
 
-    [TestMethod]
-    public void ManhattanDistance_WithPositiveCoordinates_ReturnsExpectedDistance()
+    [Test]
+    public async Task ManhattanDistance_WithPositiveCoordinates_ReturnsExpectedDistance()
     {
         var point = new Point(0, 0);
         var other = new Point(3, 4);
-
-        Assert.AreEqual(7, point.ManhattanDistance(other));
+        await Assert.That(point.ManhattanDistance(other)).IsEqualTo(7);
     }
 
-    [TestMethod]
-    public void ManhattanDistance_WithSamePoint_ReturnsZero()
+    [Test]
+    public async Task ManhattanDistance_WithSamePoint_ReturnsZero()
     {
         var point = new Point(0, 0);
         var other = new Point(0, 0);
-
-        Assert.AreEqual(0, point.ManhattanDistance(other));
+        await Assert.That(point.ManhattanDistance(other)).IsZero();
     }
 
-    [TestMethod]
-    public void ManhattanDistance_WithNegativeCoordinates_ReturnsExpectedDistance()
+    [Test]
+    public async Task ManhattanDistance_WithNegativeCoordinates_ReturnsExpectedDistance()
     {
         var point = new Point(0, 0);
         var other = new Point(-3, -4);
-
-        Assert.AreEqual(7, point.ManhattanDistance(other));
+        await Assert.That(point.ManhattanDistance(other)).IsEqualTo(7);
     }
 }

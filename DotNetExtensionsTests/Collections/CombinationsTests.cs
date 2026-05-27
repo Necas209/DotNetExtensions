@@ -4,68 +4,75 @@ namespace DotNetExtensionsTests.Collections;
 
 public partial class EnumerableExtensionsTests
 {
-    [TestMethod]
-    public void Combinations_LengthZero_ReturnsSingleEmptyCombination()
+    [Test]
+    public async Task Combinations_LengthZero_ReturnsSingleEmptyCombination()
     {
         var result = _defaultSource.Combinations(0).ToList();
-        Assert.HasCount(1, result);
-        Assert.IsEmpty(result[0]);
+
+        using var _ = Assert.Multiple();
+        await Assert.That(result).HasSingleItem();
+        await Assert.That(result[0]).IsEmpty();
     }
 
-    [TestMethod]
-    public void Combinations_LengthOne_ReturnsAllSingleElementCombinations()
+    [Test]
+    public async Task Combinations_LengthOne_ReturnsAllSingleElementCombinations()
     {
-        var result = _defaultSource.Combinations(1).ToList();
-        Assert.HasCount(5, result);
-        Assert.IsTrue(result[0] is [1]);
-        Assert.IsTrue(result[1] is [2]);
-        Assert.IsTrue(result[2] is [3]);
-        Assert.IsTrue(result[3] is [4]);
-        Assert.IsTrue(result[4] is [5]);
+        const int length = 1;
+        var result = _defaultSource.Combinations(length).ToList();
+
+        using var _ = Assert.Multiple();
+        await Assert.That(result).Count().IsEqualTo(_defaultSource.Length);
+
+        foreach (var (i, item) in result.Index())
+            await Assert.That(item).IsEquivalentTo(_defaultSource[i..(i + length)]);
     }
 
-    [TestMethod]
-    public void Combinations_LengthTwo_ReturnsAllTwoElementCombinations()
+    [Test]
+    public async Task Combinations_LengthTwo_ReturnsAllTwoElementCombinations()
     {
         var result = _defaultSource.Combinations(2).ToList();
-        Assert.HasCount(10, result);
-        Assert.IsTrue(result[0] is [1, 2]);
-        Assert.IsTrue(result[1] is [1, 3]);
-        Assert.IsTrue(result[2] is [1, 4]);
-        Assert.IsTrue(result[3] is [1, 5]);
-        Assert.IsTrue(result[4] is [2, 3]);
-        Assert.IsTrue(result[5] is [2, 4]);
-        Assert.IsTrue(result[6] is [2, 5]);
-        Assert.IsTrue(result[7] is [3, 4]);
-        Assert.IsTrue(result[8] is [3, 5]);
-        Assert.IsTrue(result[9] is [4, 5]);
+
+        using var _ = Assert.Multiple();
+        await Assert.That(result).Count().IsEqualTo(10);
+        await Assert.That(result[0]).IsEquivalentTo([1, 2]);
+        await Assert.That(result[1]).IsEquivalentTo([1, 3]);
+        await Assert.That(result[2]).IsEquivalentTo([1, 4]);
+        await Assert.That(result[3]).IsEquivalentTo([1, 5]);
+        await Assert.That(result[4]).IsEquivalentTo([2, 3]);
+        await Assert.That(result[5]).IsEquivalentTo([2, 4]);
+        await Assert.That(result[6]).IsEquivalentTo([2, 5]);
+        await Assert.That(result[7]).IsEquivalentTo([3, 4]);
+        await Assert.That(result[8]).IsEquivalentTo([3, 5]);
+        await Assert.That(result[9]).IsEquivalentTo([4, 5]);
     }
 
-    [TestMethod]
-    public void Combinations_LengthThree_ReturnsAllThreeElementCombinations()
+    [Test]
+    public async Task Combinations_LengthThree_ReturnsAllThreeElementCombinations()
     {
         var result = _defaultSource.Combinations(3).ToList();
-        Assert.HasCount(10, result);
-        Assert.IsTrue(result[0] is [1, 2, 3]);
-        Assert.IsTrue(result[1] is [1, 2, 4]);
-        Assert.IsTrue(result[2] is [1, 2, 5]);
-        Assert.IsTrue(result[3] is [1, 3, 4]);
-        Assert.IsTrue(result[4] is [1, 3, 5]);
-        Assert.IsTrue(result[5] is [1, 4, 5]);
-        Assert.IsTrue(result[6] is [2, 3, 4]);
-        Assert.IsTrue(result[7] is [2, 3, 5]);
-        Assert.IsTrue(result[8] is [2, 4, 5]);
-        Assert.IsTrue(result[9] is [3, 4, 5]);
+
+        using var _ = Assert.Multiple();
+        await Assert.That(result).Count().IsEqualTo(10);
+        await Assert.That(result[0]).IsEquivalentTo([1, 2, 3]);
+        await Assert.That(result[1]).IsEquivalentTo([1, 2, 4]);
+        await Assert.That(result[2]).IsEquivalentTo([1, 2, 5]);
+        await Assert.That(result[3]).IsEquivalentTo([1, 3, 4]);
+        await Assert.That(result[4]).IsEquivalentTo([1, 3, 5]);
+        await Assert.That(result[5]).IsEquivalentTo([1, 4, 5]);
+        await Assert.That(result[6]).IsEquivalentTo([2, 3, 4]);
+        await Assert.That(result[7]).IsEquivalentTo([2, 3, 5]);
+        await Assert.That(result[8]).IsEquivalentTo([2, 4, 5]);
+        await Assert.That(result[9]).IsEquivalentTo([3, 4, 5]);
     }
 
-    [TestMethod]
-    public void Combinations_LengthGreaterThanSource_ReturnsEmpty()
+    [Test]
+    public async Task Combinations_LengthGreaterThanSource_ReturnsEmpty()
     {
         var result = _defaultSource.Combinations(6).ToList();
-        Assert.IsEmpty(result);
+        await Assert.That(result).IsEmpty();
     }
 
-    [TestMethod]
+    [Test]
     public void Combinations_NegativeLength_ThrowsArgumentOutOfRangeException()
     {
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => _defaultSource.Combinations(-1));

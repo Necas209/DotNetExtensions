@@ -4,51 +4,44 @@ namespace DotNetExtensionsTests.Collections;
 
 public partial class EnumerableExtensionsTests
 {
-    [TestMethod]
-    public void Adjacent_ValidLength_ReturnsSlidingWindows()
+    [Test]
+    [Arguments(3, 3)]
+    [Arguments(4, 2)]
+    [Arguments(5, 1)]
+    public async Task Adjacent_ValidLength_ReturnsSlidingWindows(int length, int expectedCount)
     {
-        var result = _defaultSource.Adjacent(3).ToList();
+        var result = _defaultSource.Adjacent(length).ToList();
 
-        Assert.HasCount(3, result);
-        CollectionAssert.AreEqual(_defaultSource[..3], result[0]);
-        CollectionAssert.AreEqual(_defaultSource[1..4], result[1]);
-        CollectionAssert.AreEqual(_defaultSource[2..5], result[2]);
+        using var _ = Assert.Multiple();
+        await Assert.That(result).Count().IsEqualTo(expectedCount);
+        foreach (var (i, item) in result.Index())
+            await Assert.That(item).IsEquivalentTo(_defaultSource[i..(i + length)]);
     }
 
-    [TestMethod]
-    public void Adjacent_LengthGreaterThanSource_ReturnsEmpty()
+    [Test]
+    public async Task Adjacent_LengthGreaterThanSource_ReturnsEmpty()
     {
-        var result = _defaultSource.Adjacent(6).ToList();
-
-        Assert.IsEmpty(result);
+        var result = _defaultSource.Adjacent(6);
+        await Assert.That(result).IsEmpty();
     }
 
-    [TestMethod]
-    public void Adjacent_LengthZero_ReturnsEmpty()
+    [Test]
+    public async Task Adjacent_LengthZero_ReturnsEmpty()
     {
-        var result = _defaultSource.Adjacent(0).ToList();
-
-        Assert.IsEmpty(result);
+        var result = _defaultSource.Adjacent(0);
+        await Assert.That(result).IsEmpty();
     }
 
-    [TestMethod]
-    public void Adjacent_LengthOne_ReturnsSingleElementWindows()
+    [Test]
+    public async Task Adjacent_LengthEqualsSource_ReturnsWholeSourceAsWindow()
     {
-        var result = _defaultSource.Adjacent(1).ToList();
-
-        Assert.HasCount(5, result);
-        CollectionAssert.AreEqual(_defaultSource[..1], result[0]);
-        CollectionAssert.AreEqual(_defaultSource[1..2], result[1]);
-        CollectionAssert.AreEqual(_defaultSource[2..3], result[2]);
-        CollectionAssert.AreEqual(_defaultSource[3..4], result[3]);
+        var result = _defaultSource.Adjacent(_defaultSource.Length);
+        await Assert.That(result).IsEquivalentTo([_defaultSource]);
     }
 
-    [TestMethod]
-    public void Adjacent_LengthEqualsSource_ReturnsWholeSourceAsWindow()
+    [Test]
+    public void Adjacent_LengthNegative_ThrowsArgumentOutOfRangeException()
     {
-        var result = _defaultSource.Adjacent(5).ToList();
-
-        Assert.HasCount(1, result);
-        CollectionAssert.AreEqual(_defaultSource, result[0]);
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => _defaultSource.Adjacent(-1));
     }
 }

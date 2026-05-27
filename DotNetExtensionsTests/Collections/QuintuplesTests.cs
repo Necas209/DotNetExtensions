@@ -1,65 +1,39 @@
+using System.Collections.Immutable;
 using DotNetExtensions.Collections;
 
 namespace DotNetExtensionsTests.Collections;
 
 public partial class EnumerableExtensionsTests
 {
-    [TestMethod]
-    public void Quintuples_SourceHasEnoughElements_ReturnsExpectedQuintuples()
+    [Test]
+    public async Task Quintuples_SourceHasEnoughElements_ReturnsExpectedQuintuples()
     {
         int[] source = [1, 2, 3, 4, 5, 6, 7, 8, 9];
         var result = source.Quintuples().ToList();
 
-        Assert.HasCount(5, result);
-        Assert.AreEqual((1, 2, 3, 4, 5), result[0]);
-        Assert.AreEqual((2, 3, 4, 5, 6), result[1]);
-        Assert.AreEqual((3, 4, 5, 6, 7), result[2]);
-        Assert.AreEqual((4, 5, 6, 7, 8), result[3]);
-        Assert.AreEqual((5, 6, 7, 8, 9), result[4]);
+        using var _ = Assert.Multiple();
+        await Assert.That(result).Count().IsEqualTo(5);
+        await Assert.That(result[0]).IsEqualTo((1, 2, 3, 4, 5));
+        await Assert.That(result[1]).IsEqualTo((2, 3, 4, 5, 6));
+        await Assert.That(result[2]).IsEqualTo((3, 4, 5, 6, 7));
+        await Assert.That(result[3]).IsEqualTo((4, 5, 6, 7, 8));
+        await Assert.That(result[4]).IsEqualTo((5, 6, 7, 8, 9));
     }
 
-    [TestMethod]
-    public void Quintuples_SourceIsEmpty_ReturnsEmpty()
+    [Test]
+    [MethodDataSource(nameof(LessThanFiveElements))]
+    public async Task Quintuples_SourceHasLessThanFiveElements_ReturnsEmpty(ImmutableArray<int> source)
     {
-        int[] source = [];
-        var result = source.Quintuples().ToList();
-
-        Assert.IsEmpty(result);
+        var result = source.Quintuples();
+        await Assert.That(result).IsEmpty();
     }
 
-    [TestMethod]
-    public void Quintuples_SourceHasOneElement_ReturnsEmpty()
+    public static IEnumerable<ImmutableArray<int>> LessThanFiveElements()
     {
-        int[] source = [1];
-        var result = source.Quintuples().ToList();
-
-        Assert.IsEmpty(result);
-    }
-
-    [TestMethod]
-    public void Quintuples_SourceHasTwoElements_ReturnsEmpty()
-    {
-        int[] source = [1, 2];
-        var result = source.Quintuples().ToList();
-
-        Assert.IsEmpty(result);
-    }
-
-    [TestMethod]
-    public void Quintuples_SourceHasThreeElements_ReturnsEmpty()
-    {
-        int[] source = [1, 2, 3];
-        var result = source.Quintuples().ToList();
-
-        Assert.IsEmpty(result);
-    }
-
-    [TestMethod]
-    public void Quintuples_SourceHasFourElements_ReturnsEmpty()
-    {
-        int[] source = [1, 2, 3, 4];
-        var result = source.Quintuples().ToList();
-
-        Assert.IsEmpty(result);
+        yield return [];
+        yield return [1];
+        yield return [1, 2];
+        yield return [1, 2, 3];
+        yield return [1, 2, 3, 4];
     }
 }

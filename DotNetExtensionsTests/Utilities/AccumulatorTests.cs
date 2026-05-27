@@ -2,53 +2,56 @@ using DotNetExtensions.Utilities;
 
 namespace DotNetExtensionsTests.Utilities;
 
-[TestClass]
 public class AccumulatorTests
 {
-    [TestMethod]
-    public void Add_WithSingleValue_UpdatesPropertiesCorrectly()
+    [Test]
+    public async Task Add_WithSingleValue_UpdatesPropertiesCorrectly()
     {
+        const int value = 5;
         var accumulator = new Accumulator<int>();
-        accumulator.Add(5);
+        accumulator.Add(value);
 
-        Assert.AreEqual(5, accumulator.Min);
-        Assert.AreEqual(5, accumulator.Max);
-        Assert.AreEqual(5, accumulator.Sum);
-        Assert.AreEqual(1, accumulator.Count);
-        Assert.AreEqual(5, accumulator.Mean);
+        using var _ = Assert.Multiple();
+        await Assert.That(accumulator.Min).IsEqualTo(value);
+        await Assert.That(accumulator.Max).IsEqualTo(value);
+        await Assert.That(accumulator.Count).IsEqualTo(1);
+        await Assert.That(accumulator.Sum).IsEqualTo(value);
+        await Assert.That(accumulator.Mean).IsEqualTo(value);
     }
 
-    [TestMethod]
-    public void Add_WithMultipleValues_UpdatesPropertiesCorrectly()
+    [Test]
+    public async Task Add_WithMultipleValues_UpdatesPropertiesCorrectly()
     {
         var accumulator = new Accumulator<int>();
         accumulator.Add(5);
         accumulator.Add(10);
         accumulator.Add(3);
 
-        Assert.AreEqual(3, accumulator.Min);
-        Assert.AreEqual(10, accumulator.Max);
-        Assert.AreEqual(18, accumulator.Sum);
-        Assert.AreEqual(3, accumulator.Count);
-        Assert.AreEqual(6, accumulator.Mean);
+        using var _ = Assert.Multiple();
+        await Assert.That(accumulator.Min).IsEqualTo(3);
+        await Assert.That(accumulator.Max).IsEqualTo(10);
+        await Assert.That(accumulator.Count).IsEqualTo(3);
+        await Assert.That(accumulator.Sum).IsEqualTo(18);
+        await Assert.That(accumulator.Mean).IsEqualTo(6);
     }
 
-    [TestMethod]
-    public void Reset_AfterAddingValues_ResetsProperties()
+    [Test]
+    public async Task Reset_AfterAddingValues_ResetsProperties()
     {
         var accumulator = new Accumulator<int>();
         accumulator.Add(5);
         accumulator.Add(10);
         accumulator.Reset();
 
-        Assert.AreEqual(int.MaxValue, accumulator.Min);
-        Assert.AreEqual(int.MinValue, accumulator.Max);
-        Assert.AreEqual(0, accumulator.Sum);
-        Assert.AreEqual(0, accumulator.Count);
-        Assert.ThrowsExactly<InvalidOperationException>(() => accumulator.Mean);
+        using var multiple = Assert.Multiple();
+        await Assert.That(accumulator.Min).IsEqualTo(int.MaxValue);
+        await Assert.That(accumulator.Max).IsEqualTo(int.MinValue);
+        await Assert.That(accumulator.Count).IsZero();
+        await Assert.That(accumulator.Sum).IsZero();
+        Assert.ThrowsExactly<InvalidOperationException>(() => _ = accumulator.Mean);
     }
 
-    [TestMethod]
+    [Test]
     public void Add_WhenSumOverflows_ThrowsOverflowException()
     {
         var accumulator = new Accumulator<int>();

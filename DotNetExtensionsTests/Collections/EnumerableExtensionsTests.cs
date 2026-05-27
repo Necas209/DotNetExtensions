@@ -1,10 +1,9 @@
 namespace DotNetExtensionsTests.Collections;
 
-[TestClass]
 public partial class EnumerableExtensionsTests
 {
-    private int[] _defaultSource = null!;
+    private static int[] _defaultSource = null!;
 
-    [TestInitialize]
-    public void Setup() => _defaultSource = [1, 2, 3, 4, 5];
+    [Before(Class)]
+    public static void Setup() => _defaultSource = [1, 2, 3, 4, 5];
 }
