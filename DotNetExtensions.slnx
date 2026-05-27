@@ -1,5 +1,7 @@
 ﻿<Solution>
     <Folder Name="/Solution Files/">
+        <File Path=".github\workflows\codeql.yml" />
+        <File Path=".github\workflows\dotnet.yml" />
         <File Path="global.json" />
     </Folder>
     <Project Path="DotNetExtensions\DotNetExtensions.csproj" />
