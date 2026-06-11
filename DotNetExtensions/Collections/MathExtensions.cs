@@ -5,8 +5,10 @@ namespace DotNetExtensions.Collections;
 public partial class EnumerableExtensions
 {
     /// <param name="source">The source sequence.</param>
-    /// <typeparam name="T">The type of elements in the source sequence. Must implement <see cref="INumber{T}"/>.</typeparam>
-    extension<T>(IEnumerable<T> source) where T : INumber<T>
+    /// <typeparam name="T">
+    /// The type of elements in the source sequence. Must implement <see cref="IMultiplyOperators{TSelf, TOther, TResult}"/>.
+    /// </typeparam>
+    extension<T>(IEnumerable<T> source) where T : IMultiplyOperators<T, T, T>
     {
         /// <summary>
         /// Returns the product of all elements in the source sequence.
@@ -33,8 +35,10 @@ public partial class EnumerableExtensions
     }
 
     /// <param name="source">The source sequence.</param>
-    /// <typeparam name="T">The type of elements in the source sequence. Must implement <see cref="IBinaryNumber{T}"/>.</typeparam>
-    extension<T>(IEnumerable<T> source) where T : IBinaryNumber<T>
+    /// <typeparam name="T">
+    /// The type of elements in the source sequence. Must implement <see cref="IBitwiseOperators{TSelf,TOther,TResult}"/>.
+    /// </typeparam>
+    extension<T>(IEnumerable<T> source) where T : IBitwiseOperators<T, T, T>
     {
         /// <summary>
         /// Returns the bitwise AND of all elements in the source sequence.

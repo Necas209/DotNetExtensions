@@ -48,15 +48,14 @@ public class AccumulatorTests
         await Assert.That(accumulator.Max).IsEqualTo(int.MinValue);
         await Assert.That(accumulator.Count).IsZero();
         await Assert.That(accumulator.Sum).IsZero();
-        Assert.ThrowsExactly<InvalidOperationException>(() => _ = accumulator.Mean);
+        await Assert.That(() => accumulator.Mean).ThrowsExactly<InvalidOperationException>();
     }
 
     [Test]
-    public void Add_WhenSumOverflows_ThrowsOverflowException()
+    public async Task Add_WhenSumOverflows_ThrowsOverflowException()
     {
         var accumulator = new Accumulator<int>();
         accumulator.Add(int.MaxValue);
-
-        Assert.ThrowsExactly<OverflowException>(() => accumulator.Add(1));
+        await Assert.That(() => accumulator.Add(1)).ThrowsExactly<OverflowException>();
     }
 }

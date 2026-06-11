@@ -40,8 +40,8 @@ public partial class EnumerableExtensionsTests
     }
 
     [Test]
-    public void Adjacent_LengthNegative_ThrowsArgumentOutOfRangeException()
+    public async Task Adjacent_LengthNegative_ThrowsArgumentOutOfRangeException()
     {
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => _defaultSource.Adjacent(-1));
+        await Assert.That(() => _defaultSource.Adjacent(-1)).ThrowsExactly<ArgumentOutOfRangeException>();
     }
 }

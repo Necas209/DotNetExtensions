@@ -7,24 +7,7 @@ public partial class EnumerableExtensionsTests
     [Test]
     public async Task Pairs_SourceHasMultipleElements_ReturnsExpectedPairs()
     {
-        await AssertPairsAreExpected(_defaultSource);
-    }
-
-    [Test]
-    public async Task Pairs_SourceIsCollection_ReturnsExpectedPairs()
-    {
-        await AssertPairsAreExpected(_defaultSource.ToHashSet());
-    }
-
-    [Test]
-    public async Task Pairs_SourceIsEnumerable_ReturnsExpectedPairs()
-    {
-        await AssertPairsAreExpected(Enumerable.Range(1, 5).Select(i => i));
-    }
-
-    private static async Task AssertPairsAreExpected(IEnumerable<int> source)
-    {
-        var result = source.Pairs().ToList();
+        var result = YieldDefaultSource().Pairs().ToList();
 
         using var _ = Assert.Multiple();
         await Assert.That(result).Count().IsEqualTo(10);

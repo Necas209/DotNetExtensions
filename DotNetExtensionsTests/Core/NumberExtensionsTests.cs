@@ -31,9 +31,9 @@ public class NumberExtensionsTests
     }
 
     [Test]
-    public void Split_NegativeNumber_ThrowsArgumentOutOfRangeException()
+    public async Task Split_NegativeNumber_ThrowsArgumentOutOfRangeException()
     {
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => (-123).Split());
+        await Assert.That(() => (-123).Split()).ThrowsExactly<ArgumentOutOfRangeException>();
     }
 
     [Test]
@@ -72,8 +72,8 @@ public class NumberExtensionsTests
     }
 
     [Test]
-    public void Reverse_IntMaxValue_ThrowsOverflowException()
+    public async Task Reverse_IntMaxValue_ThrowsOverflowException()
     {
-        Assert.ThrowsExactly<OverflowException>(() => int.MaxValue.Reverse());
+        await Assert.That(() => int.MaxValue.Reverse()).ThrowsExactly<OverflowException>();
     }
 }

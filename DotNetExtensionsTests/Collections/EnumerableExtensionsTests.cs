@@ -6,13 +6,11 @@ public partial class EnumerableExtensionsTests
 
     [Before(Class)]
     public static void Setup() => _defaultSource = [1, 2, 3, 4, 5];
-    
-    private static IEnumerable<int> Numbers()
+
+    private static IEnumerable<int> YieldDefaultSource()
     {
-        yield return 1;
-        yield return 2;
-        yield return 3;
-        yield return 4;
-        yield return 5;
+        // ReSharper disable once LoopCanBeConvertedToQuery
+        foreach (var item in _defaultSource)
+            yield return item;
     }
 }

@@ -20,10 +20,10 @@ public partial class EnumerableExtensionsTests
     }
 
     [Test]
-    public void Product_SourceIsEmpty_ThrowsInvalidOperationException()
+    public async Task Product_SourceIsEmpty_ThrowsInvalidOperationException()
     {
         int[] source = [];
-        Assert.ThrowsExactly<InvalidOperationException>(() => source.Product());
+        await Assert.That(source.Product).ThrowsExactly<InvalidOperationException>();
     }
 
     [Test]
@@ -43,10 +43,10 @@ public partial class EnumerableExtensionsTests
     }
 
     [Test]
-    public void And_SourceIsEmpty_ThrowsInvalidOperationException()
+    public async Task And_SourceIsEmpty_ThrowsInvalidOperationException()
     {
         int[] source = [];
-        Assert.ThrowsExactly<InvalidOperationException>(() => source.And());
+        await Assert.That(source.And).ThrowsExactly<InvalidOperationException>();
     }
 
     [Test]
@@ -65,10 +65,10 @@ public partial class EnumerableExtensionsTests
     }
 
     [Test]
-    public void Or_SourceIsEmpty_ThrowsInvalidOperationException()
+    public async Task Or_SourceIsEmpty_ThrowsInvalidOperationException()
     {
         int[] source = [];
-        Assert.ThrowsExactly<InvalidOperationException>(() => source.Or());
+        await Assert.That(source.Or).ThrowsExactly<InvalidOperationException>();
     }
 
     [Test]
@@ -87,9 +87,9 @@ public partial class EnumerableExtensionsTests
     }
 
     [Test]
-    public void Xor_SourceIsEmpty_ThrowsInvalidOperationException()
+    public async Task Xor_SourceIsEmpty_ThrowsInvalidOperationException()
     {
         int[] source = [];
-        Assert.ThrowsExactly<InvalidOperationException>(() => source.Xor());
+        await Assert.That(source.Xor).ThrowsExactly<InvalidOperationException>();
     }
 }

@@ -78,12 +78,12 @@ public partial class EnumerableExtensionsTests
     {
         using var _ = Assert.Multiple();
         await Assert.That(_defaultSource.Combinations(6)).IsEmpty();
-        await Assert.That(Numbers().Combinations(6).ToList()).IsEmpty();
+        await Assert.That(YieldDefaultSource().Combinations(6)).IsEmpty();
     }
 
     [Test]
-    public void Combinations_NegativeLength_ThrowsArgumentOutOfRangeException()
+    public async Task Combinations_NegativeLength_ThrowsArgumentOutOfRangeException()
     {
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => _defaultSource.Combinations(-1));
+        await Assert.That(() => _defaultSource.Combinations(-1)).ThrowsExactly<ArgumentOutOfRangeException>();
     }
 }

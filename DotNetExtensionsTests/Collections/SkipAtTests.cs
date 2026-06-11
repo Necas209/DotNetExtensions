@@ -12,24 +12,24 @@ public partial class EnumerableExtensionsTests
     }
 
     [Test]
-    public void SkipAt_IndexOutOfRange_ThrowsArgumentOutOfRangeException()
+    public async Task SkipAt_IndexOutOfRange_ThrowsArgumentOutOfRangeException()
     {
-        using var multiple = Assert.Multiple();
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => _ = _defaultSource.SkipAt(5));
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => _ = Numbers().SkipAt(5).ToList());
+        using var _ = Assert.Multiple();
+        await Assert.That(() => _defaultSource.SkipAt(5)).ThrowsExactly<ArgumentOutOfRangeException>();
+        await Assert.That(() => YieldDefaultSource().SkipAt(5).ToList()).ThrowsExactly<ArgumentOutOfRangeException>();
     }
 
     [Test]
-    public void SkipAt_NegativeIndex_ThrowsArgumentOutOfRangeException()
+    public async Task SkipAt_NegativeIndex_ThrowsArgumentOutOfRangeException()
     {
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => _defaultSource.SkipAt(-1));
+        await Assert.That(() => _defaultSource.SkipAt(-1)).ThrowsExactly<ArgumentOutOfRangeException>();
     }
 
     [Test]
-    public void SkipAt_EmptySource_ThrowsArgumentOutOfRangeException()
+    public async Task SkipAt_EmptySource_ThrowsArgumentOutOfRangeException()
     {
         int[] source = [];
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => _ = source.SkipAt(0));
+        await Assert.That(() => source.SkipAt(0)).ThrowsExactly<ArgumentOutOfRangeException>();
     }
 
     [Test]
