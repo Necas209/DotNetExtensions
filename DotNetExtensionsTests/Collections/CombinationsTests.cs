@@ -66,10 +66,19 @@ public partial class EnumerableExtensionsTests
     }
 
     [Test]
+    public async Task Combinations_LengthEqualsSource_ReturnsWholeSourceAsCombination()
+    {
+        var result = _defaultSource.Combinations(_defaultSource.Length).ToList();
+        await Assert.That(result).HasSingleItem();
+        await Assert.That(result[0]).IsEquivalentTo(_defaultSource);
+    }
+
+    [Test]
     public async Task Combinations_LengthGreaterThanSource_ReturnsEmpty()
     {
-        var result = _defaultSource.Combinations(6).ToList();
-        await Assert.That(result).IsEmpty();
+        using var _ = Assert.Multiple();
+        await Assert.That(_defaultSource.Combinations(6)).IsEmpty();
+        await Assert.That(Numbers().Combinations(6).ToList()).IsEmpty();
     }
 
     [Test]

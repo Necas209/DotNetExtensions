@@ -14,7 +14,9 @@ public partial class EnumerableExtensionsTests
     [Test]
     public void SkipAt_IndexOutOfRange_ThrowsArgumentOutOfRangeException()
     {
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => _ = _defaultSource.SkipAt(5).ToList());
+        using var multiple = Assert.Multiple();
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => _ = _defaultSource.SkipAt(5));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => _ = Numbers().SkipAt(5).ToList());
     }
 
     [Test]
@@ -27,7 +29,7 @@ public partial class EnumerableExtensionsTests
     public void SkipAt_EmptySource_ThrowsArgumentOutOfRangeException()
     {
         int[] source = [];
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => _ = source.SkipAt(0).ToList());
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => _ = source.SkipAt(0));
     }
 
     [Test]

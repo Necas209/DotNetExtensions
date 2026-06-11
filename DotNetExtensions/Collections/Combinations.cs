@@ -22,19 +22,21 @@ public static partial class EnumerableExtensions
         ArgumentNullException.ThrowIfNull(source);
         ArgumentOutOfRangeException.ThrowIfNegative(length);
 
+        if (length == 0)
+            return [[]];
+
+        if (source.TryGetNonEnumeratedCount(out var count))
+        {
+            if (length > count) return [];
+            if (length == count) return [source.ToList()];
+        }
+
         return CombinationsInternal(source, length);
     }
 
     private static IEnumerable<List<T>> CombinationsInternal<T>(IEnumerable<T> source, int length)
     {
-        var array = source as IList<T> ?? source.ToArray();
-
-        if (length == 0)
-        {
-            yield return [];
-            yield break;
-        }
-
+        var array = source as IList<T> ?? source.ToList();
         if (length > array.Count)
             yield break;
 
