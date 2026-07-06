@@ -13,10 +13,10 @@
     </PropertyGroup>
 
     <PropertyGroup>
-        <Version>5.13.3</Version>
+        <Version>5.13.4</Version>
         <Authors>Diogo Medeiros</Authors>
         <Company>Diogo Medeiros</Company>
-        <Description>This is a collection of extension methods for .NET Core.</Description>
+        <Description>This is a collection of extension methods for .NET</Description>
         <PackageId>DotNetExtensions</PackageId>
         <PackageTags>extensions;helpers;dotnet</PackageTags>
         <RepositoryUrl>https://github.com/Necas209/DotNetExtensions</RepositoryUrl>
