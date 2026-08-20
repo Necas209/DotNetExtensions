@@ -1,8 +1,11 @@
 ﻿<Solution>
     <Folder Name="/Solution Files/">
+        <File Path=".editorconfig" />
         <File Path=".github\workflows\codeql.yml" />
         <File Path=".github\workflows\dotnet.yml" />
+        <File Path=".gitignore" />
         <File Path="global.json" />
+        <File Path="README.md" />
         <File Path="run-coverage.sh" />
     </Folder>
     <Project Path="DotNetExtensions\DotNetExtensions.csproj" />
