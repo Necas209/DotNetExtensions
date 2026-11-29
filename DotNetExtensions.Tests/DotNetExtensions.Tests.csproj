@@ -2,11 +2,11 @@
 
     <PropertyGroup>
         <OutputType>Exe</OutputType>
+        <IsPackable>False</IsPackable>
     </PropertyGroup>
 
     <ItemGroup>
         <PackageReference Include="TUnit" Version="1.88.2" />
-        <PackageReference Include="ReportGenerator" Version="5.6.1" PrivateAssets="all" />
     </ItemGroup>
 
     <ItemGroup>

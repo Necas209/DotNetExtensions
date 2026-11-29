@@ -5,50 +5,50 @@ name: .NET
 
 permissions:
   contents: read
-  security-events: write
+  packages: write
 
 on:
   push:
     branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
 
 jobs:
   build:
-
     runs-on: ubuntu-latest
+    env:
+        ARTIFACTS_DIR: ./artifacts
+        TEST_RESULTS_DIR: ./TestResults
+        COVERAGE_OUTPUT: coverage.cobertura.xml
 
     steps:
-    # Step 1: Check out the repository
     - name: Checkout
       uses: actions/checkout@v7
 
-    # Step 2: Set up the .NET environment
     - name: Setup .NET
       uses: actions/setup-dotnet@v6
 
-    # Step 3: Restore dependencies
     - name: Restore dependencies
       run: dotnet restore
 
-    # Step 4: Build the project
     - name: Build
       run: dotnet build --no-restore
+        
+    - name: Run tests with coverage
+      run: |
+        dotnet test --no-build --results-directory $TEST_RESULTS_DIR \
+        --coverage --coverage-output-format cobertura --coverage-output $COVERAGE_OUTPUT
 
-    # Step 5: Run tests
-    - name: Test
-      run: dotnet test --no-build --verbosity normal
+    - name: Install ReportGenerator
+      run: dotnet tool install -g dotnet-reportgenerator-globaltool
 
-    # Step 6: Pack the NuGet package
+    - name: Generate coverage report
+      run: reportgenerator -reports:"$TEST_RESULTS_DIR/$COVERAGE_OUTPUT" -targetdir:"$ARTIFACTS_DIR/coveragereport"
+
     - name: Pack the package
-      run: dotnet pack --configuration Release -o ./artifacts
+      run: dotnet pack --configuration Release -o $ARTIFACTS_DIR
 
-    # Step 7: Publish the NuGet package to GitHub Packages
     - name: Publish to GitHub Packages
-      env:
-        NUGET_API_KEY: ${{ secrets.GH_PACKAGES_TOKEN }}
       run: >-
-          dotnet nuget push ./artifacts/*.nupkg
-          --skip-duplicate
-          --source "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json"
-          --api-key "$NUGET_API_KEY"
+        dotnet nuget push "$ARTIFACTS_DIR"/*.nupkg
+        --skip-duplicate
+        --source "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json"
+        --api-key "${{ secrets.GITHUB_TOKEN }}"
