@@ -15,10 +15,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-        ARTIFACTS_DIR: ./artifacts
         TEST_RESULTS_DIR: ./TestResults
+        ARTIFACTS_DIR: ./artifacts
+        COVERAGE_REPORT_DIR: ./artifacts/coveragereport
         COVERAGE_OUTPUT: coverage.cobertura.xml
-        COVERAGE_REPORT_DIR: ${{ env.ARTIFACTS_DIR }}/coveragereport
 
     steps:
     - name: Checkout
