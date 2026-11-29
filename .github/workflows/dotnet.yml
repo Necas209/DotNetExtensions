@@ -50,13 +50,13 @@ jobs:
       with:
         reports: ${{ env.TEST_RESULTS_DIR }}/${{ env.COVERAGE_OUTPUT }}
         targetdir: ${{ env.COVERAGE_REPORT_DIR }}
-        reporttypes: 'Markdown;Badges'
+        reporttypes: 'HTMLSummary;Badges'
 
     - name: Upload coverage report
       uses: actions/upload-artifact@v7
       with:
           name: coverage-report
-          path: ${{ env.COVERAGE_REPORT_DIR }}/Summary.md
+          path: ${{ env.COVERAGE_REPORT_DIR }}/summary.htm
           archive: 'false'
           
     - name: Setup Git
