@@ -26,7 +26,7 @@ jobs:
           build-mode: none
         - language: csharp
           build-mode: manual
-          dotnet-version: '10.0.x'
+          dotnet-version: '11.0.x'
 
     steps:
     - name: Checkout repository
