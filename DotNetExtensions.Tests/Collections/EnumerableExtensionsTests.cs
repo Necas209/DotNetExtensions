@@ -1,4 +1,4 @@
-namespace DotNetExtensionsTests.Collections;
+namespace DotNetExtensions.Tests.Collections;
 
 public partial class EnumerableExtensionsTests
 {

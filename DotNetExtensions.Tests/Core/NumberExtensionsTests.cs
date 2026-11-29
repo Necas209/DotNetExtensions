@@ -1,6 +1,6 @@
 using DotNetExtensions.Core;
 
-namespace DotNetExtensionsTests.Core;
+namespace DotNetExtensions.Tests.Core;
 
 public class NumberExtensionsTests
 {

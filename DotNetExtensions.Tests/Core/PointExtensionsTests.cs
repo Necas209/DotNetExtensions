@@ -1,7 +1,7 @@
 using System.Drawing;
 using DotNetExtensions.Core;
 
-namespace DotNetExtensionsTests.Core;
+namespace DotNetExtensions.Tests.Core;
 
 public class PointExtensionsTests
 {

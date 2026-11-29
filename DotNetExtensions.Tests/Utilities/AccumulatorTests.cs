@@ -1,6 +1,6 @@
 using DotNetExtensions.Utilities;
 
-namespace DotNetExtensionsTests.Utilities;
+namespace DotNetExtensions.Tests.Utilities;
 
 public class AccumulatorTests
 {

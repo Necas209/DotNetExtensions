@@ -8,6 +8,6 @@
         <File Path="global.json" />
         <File Path="run-coverage.sh" />
     </Folder>
+    <Project Path="DotNetExtensions.Tests\DotNetExtensions.Tests.csproj" />
     <Project Path="DotNetExtensions\DotNetExtensions.csproj" />
-    <Project Path="DotNetExtensionsTests\DotNetExtensionsTests.csproj" />
 </Solution>

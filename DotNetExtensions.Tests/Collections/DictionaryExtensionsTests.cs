@@ -1,6 +1,6 @@
 using DotNetExtensions.Collections;
 
-namespace DotNetExtensionsTests.Collections;
+namespace DotNetExtensions.Tests.Collections;
 
 public class DictionaryExtensionsTests
 {
