@@ -57,6 +57,7 @@ jobs:
       with:
           name: coverage-report
           path: ${{ env.COVERAGE_REPORT_DIR }}/Summary.md
+          archive: 'false'
           
     - name: Setup Git
       uses: qoomon/actions--setup-git@v1
