@@ -16,7 +16,7 @@ public partial class EnumerableExtensionsTests
     {
         using var _ = Assert.Multiple();
         await Assert.That(() => _defaultSource.SkipAt(5)).ThrowsExactly<ArgumentOutOfRangeException>();
-        await Assert.That(() => YieldDefaultSource().SkipAt(5).ToList()).ThrowsExactly<ArgumentOutOfRangeException>();
+        await Assert.That(() => YieldSource().SkipAt(5).ToList()).ThrowsExactly<ArgumentOutOfRangeException>();
     }
 
     [Test]
@@ -49,8 +49,9 @@ public partial class EnumerableExtensionsTests
     [Test]
     public async Task SkipAtOrDefault_IndexOutOfRange_ReturnsOriginalSequence()
     {
-        var result = _defaultSource.SkipAtOrDefault(5);
-        await Assert.That(result).IsSameReferenceAs(_defaultSource);
+        using var _ = Assert.Multiple();
+        await Assert.That(_defaultSource.SkipAtOrDefault(5)).IsSameReferenceAs(_defaultSource);
+        await Assert.That(YieldSource().SkipAtOrDefault(5)).IsEquivalentTo(YieldSource());
     }
 
     [Test]

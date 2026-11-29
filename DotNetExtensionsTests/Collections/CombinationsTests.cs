@@ -78,7 +78,7 @@ public partial class EnumerableExtensionsTests
     {
         using var _ = Assert.Multiple();
         await Assert.That(_defaultSource.Combinations(6)).IsEmpty();
-        await Assert.That(YieldDefaultSource().Combinations(6)).IsEmpty();
+        await Assert.That(YieldSource().Combinations(6)).IsEmpty();
     }
 
     [Test]

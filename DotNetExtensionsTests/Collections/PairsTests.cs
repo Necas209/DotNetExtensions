@@ -7,7 +7,7 @@ public partial class EnumerableExtensionsTests
     [Test]
     public async Task Pairs_SourceHasMultipleElements_ReturnsExpectedPairs()
     {
-        var result = YieldDefaultSource().Pairs().ToList();
+        var result = YieldSource().Pairs().ToList();
 
         using var _ = Assert.Multiple();
         await Assert.That(result).Count().IsEqualTo(10);
