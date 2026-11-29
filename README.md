@@ -5,6 +5,7 @@ The goal is to provide a set of useful extension methods that are not included i
 
 [![.NET](https://github.com/Necas209/DotNetExtensions/actions/workflows/dotnet.yml/badge.svg)](https://github.com/Necas209/DotNetExtensions/actions/workflows/dotnet.yml)
 [![CodeQL Advanced](https://github.com/Necas209/DotNetExtensions/actions/workflows/codeql.yml/badge.svg)](https://github.com/Necas209/DotNetExtensions/actions/workflows/codeql.yml)
+[![Line coverage](coverage.svg)](https://github.com/Necas209/DotNetExtensions/actions/workflows/dotnet.yml)
 
 ## Installation
 

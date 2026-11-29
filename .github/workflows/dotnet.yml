@@ -4,7 +4,7 @@
 name: .NET
 
 permissions:
-  contents: read
+  contents: write
   packages: write
 
 on:
@@ -45,14 +45,34 @@ jobs:
         dotnet test --no-build --results-directory ${{ env.TEST_RESULTS_DIR }} \
         --coverage --coverage-output-format cobertura --coverage-output ${{ env.COVERAGE_OUTPUT }}
 
-    - name: Install ReportGenerator
-      run: dotnet tool install -g dotnet-reportgenerator-globaltool
-
     - name: Generate coverage report
+      uses: danielpalme/ReportGenerator-GitHub-Action@5.6.1
+      with:
+        reports: ${{ env.TEST_RESULTS_DIR }}/${{ env.COVERAGE_OUTPUT }}
+        targetdir: ${{ env.COVERAGE_REPORT_DIR }}
+        reporttypes: 'Markdown;Badges'
+
+    - name: Upload coverage report
+      uses: actions/upload-artifact@v7
+      with:
+          name: coverage-report
+          path: ${{ env.COVERAGE_REPORT_DIR }}/Summary.md
+          
+    - name: Setup Git
+      uses: qoomon/actions--setup-git@v1
+      with:
+          user: bot
+
+    - name: Update coverage badge
       run: |
-        reportgenerator \
-        -reports:${{ env.TEST_RESULTS_DIR }}/${{ env.COVERAGE_OUTPUT }} \
-        -targetdir:${{ env.COVERAGE_REPORT_DIR }}
+          cp ${{ env.COVERAGE_REPORT_DIR }}/badge_linecoverage.svg coverage.svg
+          git add coverage.svg
+          if git diff --cached --quiet; then
+            echo "Coverage badge unchanged."
+          else
+            git commit -m "Update coverage badge"
+            git push
+          fi
 
     - name: Pack the package
       run: dotnet pack --configuration Release -o ${{ env.ARTIFACTS_DIR }}
@@ -63,9 +83,3 @@ jobs:
         --skip-duplicate
         --source "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json"
         --api-key "${{ secrets.GITHUB_TOKEN }}"
-    
-    - name: Upload coverage report
-      uses: actions/upload-artifact@v7
-      with:
-        name: coverage-report
-        path: ${{ env.COVERAGE_REPORT_DIR }}
