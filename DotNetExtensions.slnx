@@ -4,6 +4,7 @@
         <File Path=".github\workflows\codeql.yml" />
         <File Path=".github\workflows\dotnet.yml" />
         <File Path=".gitignore" />
+        <File Path="Directory.Build.props" />
         <File Path="global.json" />
         <File Path="README.md" />
         <File Path="run-coverage.sh" />
