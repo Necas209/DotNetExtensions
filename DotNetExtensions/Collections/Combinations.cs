@@ -13,12 +13,8 @@ public static partial class EnumerableExtensions
         /// <returns>
         /// A sequence of combinations, where each combination is represented as a <see cref="List{T}"/>.
         /// </returns>
-        /// <exception cref="ArgumentNullException">
-        /// Thrown if the <paramref name="source"/> is <c>null</c>.
-        /// </exception>
-        /// <exception cref="ArgumentOutOfRangeException">
-        /// Thrown if the <paramref name="length"/> is negative.
-        /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="source"/> is <see langword="null"/>.</exception>
+        /// <exception cref="ArgumentOutOfRangeException"><paramref name="length"/> is negative.</exception>
         public IEnumerable<List<T>> Combinations(int length)
         {
             ArgumentNullException.ThrowIfNull(source);

@@ -14,12 +14,8 @@ public static partial class EnumerableExtensions
         /// A sequence of subarrays with the specified length,
         /// each represented as an array of type <typeparamref name="T"/>.
         /// </returns>
-        /// <exception cref="ArgumentNullException">
-        /// Thrown if the <paramref name="source"/> is <c>null</c>.
-        /// </exception>
-        /// <exception cref="ArgumentOutOfRangeException">
-        /// Thrown if the <paramref name="length"/> is negative.
-        /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="source"/> is <see langword="null"/>.</exception>
+        /// <exception cref="ArgumentOutOfRangeException"><paramref name="length"/> is negative.</exception>
         public IEnumerable<T[]> Adjacent(int length)
         {
             ArgumentNullException.ThrowIfNull(source);

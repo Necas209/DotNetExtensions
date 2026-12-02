@@ -19,7 +19,7 @@ public static partial class EnumerableExtensions
         public IEnumerable<(T First, T Second)> Pairs()
         {
             ArgumentNullException.ThrowIfNull(source);
-            var array = source as IList<T> ?? source.ToArray();
+            var array = source as IList<T> ?? [.. source];
             return PairsInternal(array);
         }
     }

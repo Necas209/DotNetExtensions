@@ -29,7 +29,7 @@ public static class DictionaryExtensions
         /// or the newly added value if the key was not present.
         /// </returns>
         /// <exception cref="ArgumentNullException">
-        /// Thrown if <paramref name="dictionary"/> or <paramref name="key"/> is <c>null</c>.
+        /// <paramref name="dictionary"/> or <paramref name="key"/> is <see langword="null"/>.
         /// </exception>
         [return: NotNullIfNotNull(nameof(value))]
         public TValue? GetOrAdd(TKey key, TValue value)
@@ -45,15 +45,15 @@ public static class DictionaryExtensions
 
         /// <summary>
         /// Attempts to update the value associated with the specified key in the dictionary.
-        /// If the key does not exist, no changes are made, and the method returns <c>false</c>.
+        /// If the key does not exist, no changes are made, and the method returns <see langword="false"/>.
         /// </summary>
         /// <param name="key">The key of the element to update.</param>
         /// <param name="value">The new value to set if the key exists in the dictionary.</param>
         /// <returns>
-        /// <c>true</c> if the key exists and the value was updated; otherwise, <c>false</c>.
+        /// <see langword="true"/> if the key exists and the value was updated; otherwise, <see langword="false"/>.
         /// </returns>
         /// <exception cref="ArgumentNullException">
-        /// Thrown if <paramref name="dictionary"/> or <paramref name="key"/> is <c>null</c>.
+        /// <paramref name="dictionary"/> or <paramref name="key"/> is <see langword="null"/>.
         /// </exception>
         public bool TryUpdate(TKey key, TValue value)
         {
