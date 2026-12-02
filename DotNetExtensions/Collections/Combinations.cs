@@ -28,10 +28,12 @@ public static partial class EnumerableExtensions
                 return [[]];
 
             if (source.TryGetNonEnumeratedCount(out var count))
-            {
-                if (length > count) return [];
-                if (length == count) return [source.ToList()];
-            }
+                return length.CompareTo(count) switch
+                {
+                    > 0 => [],
+                    0 => [[.. source]],
+                    < 0 => CombinationsInternal(source, length)
+                };
 
             return CombinationsInternal(source, length);
         }
@@ -39,7 +41,7 @@ public static partial class EnumerableExtensions
 
     private static IEnumerable<List<T>> CombinationsInternal<T>(IEnumerable<T> source, int length)
     {
-        var array = source as IList<T> ?? source.ToArray();
+        var array = source as IList<T> ?? [.. source];
         if (length > array.Count)
             yield break;
 

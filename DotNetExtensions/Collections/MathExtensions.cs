@@ -19,10 +19,12 @@ public partial class EnumerableExtensions
         public T Product()
         {
             ArgumentNullException.ThrowIfNull(source);
+            if (source.TryGetNonEnumeratedCount(out var count) && count == 0)
+                InvalidOperationException.ThrowEmpty();
 
             using var e = source.GetEnumerator();
             if (!e.MoveNext())
-                throw new InvalidOperationException("Sequence contains no elements.");
+                InvalidOperationException.ThrowEmpty();
 
             var result = e.Current;
             while (e.MoveNext())

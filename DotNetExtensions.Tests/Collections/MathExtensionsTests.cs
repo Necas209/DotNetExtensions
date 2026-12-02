@@ -22,8 +22,9 @@ public partial class EnumerableExtensionsTests
     [Test]
     public async Task Product_SourceIsEmpty_ThrowsInvalidOperationException()
     {
-        int[] source = [];
-        await Assert.That(source.Product).ThrowsExactly<InvalidOperationException>();
+        using var _ = Assert.Multiple();
+        await Assert.That(Array.Empty<int>().Product).ThrowsExactly<InvalidOperationException>();
+        await Assert.That(YieldEmpty().Product).ThrowsExactly<InvalidOperationException>();
     }
 
     [Test]

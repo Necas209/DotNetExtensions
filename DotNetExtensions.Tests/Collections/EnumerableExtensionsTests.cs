@@ -15,4 +15,9 @@ public partial class EnumerableExtensionsTests
         yield return _defaultSource[3];
         yield return _defaultSource[4];
     }
+
+    private static IEnumerable<int> YieldEmpty()
+    {
+        yield break;
+    }
 }
