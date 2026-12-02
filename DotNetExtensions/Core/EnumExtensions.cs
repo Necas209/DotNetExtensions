@@ -16,14 +16,12 @@ public static class EnumExtensions
         /// Determines whether any of the specified flags are set in the enumeration value.
         /// </summary>
         /// <param name="flags">The flag or combination of flags to check for.</param>
-        /// <returns><c>true</c> if any of the specified flags are set in <paramref name="value"/>; otherwise, <c>false</c>.</returns>
-        /// <exception cref="Exception">
-        /// Thrown if the size of the enumeration type does not match a known enum backing type
-        /// (byte, ushort, int, or long).
-        /// </exception>
+        /// <returns>
+        /// <see langword="true"/> if any of the specified flags are set in <paramref name="value"/>; otherwise, <see langword="false"/>.
+        /// </returns>
         /// <remarks>
-        /// This method uses unsafe code to determine the backing type of the enumeration and perform
-        /// bitwise operations to check for flags efficiently.
+        /// This method uses unsafe code to determine the backing type of the enumeration
+        /// and perform bitwise operations to check for flags efficiently.
         /// </remarks>
         public bool HasAnyFlag(TEnum flags)
         {

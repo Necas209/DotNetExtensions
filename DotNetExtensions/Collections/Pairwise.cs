@@ -12,9 +12,7 @@ public static partial class EnumerableExtensions
         /// <returns>
         /// A sequence of tuples containing consecutive pairs of elements from the source.
         /// </returns>
-        /// <exception cref="ArgumentNullException">
-        /// Thrown if the <paramref name="source"/> is <c>null</c>.
-        /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="source"/> is <see langword="null"/>.</exception>
         public IEnumerable<(T First, T Second)> Pairwise()
         {
             ArgumentNullException.ThrowIfNull(source);

@@ -22,16 +22,16 @@ public partial class EnumerableExtensions
         /// Returns the bitwise OR of all elements in the source sequence.
         /// </summary>
         /// <returns>The bitwise OR of all elements in the source sequence.</returns>
-        /// <exception cref="ArgumentNullException">Thrown if the <paramref name="source"/> is <c>null</c>.</exception>
-        /// <exception cref="InvalidOperationException">Thrown if the <paramref name="source"/> contains no elements.</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="source"/> is <see langword="null"/>.</exception>
+        /// <exception cref="InvalidOperationException"><paramref name="source"/> is empty.</exception>
         public T Or() => source.Aggregate((x, y) => x | y);
 
         /// <summary>
         /// Returns the bitwise XOR of all elements in the source sequence.
         /// </summary>
         /// <returns>The bitwise XOR of all elements in the source sequence.</returns>
-        /// <exception cref="ArgumentNullException">Thrown if the <paramref name="source"/> is <c>null</c>.</exception>
-        /// <exception cref="InvalidOperationException">Thrown if the <paramref name="source"/> contains no elements.</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="source"/> is <see langword="null"/>.</exception>
+        /// <exception cref="InvalidOperationException"><paramref name="source"/> is empty.</exception>
         public T Xor() => source.Aggregate((x, y) => x ^ y);
     }
 }

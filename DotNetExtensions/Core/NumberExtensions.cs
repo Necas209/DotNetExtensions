@@ -34,7 +34,7 @@ public static class NumberExtensions
         /// <summary>
         /// Determines whether the given number is a palindrome.
         /// </summary>
-        /// <returns><c>true</c> if the number is a palindrome; otherwise, <c>false</c>.</returns>
+        /// <returns><see langword="true"/> if the number is a palindrome; otherwise, <see langword="false"/>.</returns>
         /// <remarks>
         /// Negative numbers are not considered palindromes.
         /// </remarks>
@@ -62,7 +62,7 @@ public static class NumberExtensions
         /// For single-digit numbers, the result is the number itself.
         /// </remarks>
         /// <exception cref="OverflowException">
-        /// Thrown if reversing the number causes an overflow.
+        /// <paramref name="number"/> exceeds the numeric limits of <typeparamref name="T"/>.
         /// </exception>
         public T Reverse()
         {
@@ -92,9 +92,7 @@ public static class NumberExtensions
         /// The number is split based on the number of digits, with the left part containing
         /// the most significant digits and the right part containing the least significant digits.
         /// </remarks>
-        /// <exception cref="ArgumentOutOfRangeException">
-        /// Thrown if the number is negative.
-        /// </exception>
+        /// <exception cref="ArgumentOutOfRangeException"><paramref name="number"/> is negative.</exception>
         public (T Left, T Right) Split()
         {
             ArgumentOutOfRangeException.ThrowIfNegative(number);

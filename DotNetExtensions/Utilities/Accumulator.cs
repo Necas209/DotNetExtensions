@@ -37,11 +37,8 @@ public class Accumulator<T> where T : INumber<T>, IMinMaxValue<T>
 
     /// <summary>
     /// Gets the mean of the values added to the accumulator.
-    /// Throws an <see cref="InvalidOperationException"/> if no values have been added.
     /// </summary>
-    /// <exception cref="InvalidOperationException">
-    /// Thrown when attempting to calculate the mean with zero elements.
-    /// </exception>
+    /// <exception cref="InvalidOperationException">No values have been added.</exception>
     public T Mean => Count > 0
         ? Sum / T.CreateChecked(Count)
         : throw new InvalidOperationException("Cannot calculate mean of zero elements.");
@@ -51,8 +48,7 @@ public class Accumulator<T> where T : INumber<T>, IMinMaxValue<T>
     /// </summary>
     /// <param name="value">The value to add to the accumulator.</param>
     /// <exception cref="OverflowException">
-    /// Thrown when the sum exceeds <see cref="T.MaxValue"/>
-    /// or when the count exceeds <see cref="int.MaxValue"/>.
+    /// <see cref="Sum"/> exceeds <see cref="T.MaxValue"/> or <see cref="Count"/> exceeds <see cref="int.MaxValue"/>.
     /// </exception>
     public void Add(T value)
     {

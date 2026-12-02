@@ -8,17 +8,14 @@ public static partial class EnumerableExtensions
     {
         /// <summary>
         /// Returns a new sequence that skips the element at the specified index.
-        /// Throws <see cref="ArgumentOutOfRangeException"/> if the index is negative or outside the bounds of the source.
         /// </summary>
         /// <param name="index">The index of the element to skip.</param>
         /// <returns>
         /// A new sequence without the element at the specified index.
         /// </returns>
-        /// <exception cref="ArgumentNullException">
-        /// Thrown if the <paramref name="source"/> is <c>null</c>.
-        /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="source"/> is <see langword="null"/>.</exception>
         /// <exception cref="ArgumentOutOfRangeException">
-        /// Thrown if the <paramref name="index"/> is negative or outside the bounds of the source.
+        /// <paramref name="index"/> is negative or outside the bounds of <paramref name="source"/>.
         /// </exception>
         public IEnumerable<T> SkipAt(int index)
         {
@@ -38,9 +35,7 @@ public static partial class EnumerableExtensions
         /// <returns>
         /// A new sequence without the element at the specified index, or the original sequence if the index is out of range.
         /// </returns>
-        /// <exception cref="ArgumentNullException">
-        /// Thrown if the <paramref name="source"/> is <c>null</c>.
-        /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="source"/> is <see langword="null"/>.</exception>
         public IEnumerable<T> SkipAtOrDefault(int index)
         {
             ArgumentNullException.ThrowIfNull(source);

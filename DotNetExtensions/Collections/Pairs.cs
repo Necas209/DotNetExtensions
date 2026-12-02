@@ -15,7 +15,7 @@ public static partial class EnumerableExtensions
         /// An <see cref="IEnumerable{T}"/> of tuples where each tuple contains two distinct elements
         /// from the source: (First, Second).
         /// </returns>
-        /// <exception cref="ArgumentNullException">Thrown when <paramref name="source"/> is null.</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="source"/> is <see langword="null"/>.</exception>
         public IEnumerable<(T First, T Second)> Pairs()
         {
             ArgumentNullException.ThrowIfNull(source);

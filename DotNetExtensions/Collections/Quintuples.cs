@@ -12,9 +12,7 @@ public static partial class EnumerableExtensions
         /// <returns>
         /// A sequence of tuples containing quintuples of consecutive elements from the source.
         /// </returns>
-        /// <exception cref="ArgumentNullException">
-        /// Thrown if the <paramref name="source"/> is <c>null</c>.
-        /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="source"/> is <see langword="null"/>.</exception>
         public IEnumerable<(T First, T Second, T Third, T Fourth, T Fifth)> Quintuples()
         {
             ArgumentNullException.ThrowIfNull(source);
